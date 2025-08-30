@@ -4,6 +4,40 @@ Plantilla moderna de FastAPI lista para usar con SQLModel, autenticación JWT, l
 
 ## ⚡ Arranque Rápido
 
+### Opción A: Setup Automático (Recomendado)
+
+**🪟 Windows:**
+```bash
+# Ej├── tests/                # 🧪 Tests
+├── logs/                 # 📄 Archivos de log
+├── setup.sh             # 🛠️ Script setup (Linux/macOS)
+├── setup.bat            # 🛠️ Script setup (Windows)
+├── .env                  # 🔑 Variables de entornotar script de configuración automática
+setup.bat
+```
+
+**🐧 macOS/Linux:**
+```bash
+# Dar permisos de ejecución y ejecutar
+chmod +x setup.sh
+./setup.sh
+```
+
+**¿Qué hace el script automático?**
+- ✅ Crea el entorno virtual automáticamente
+- ✅ Instala todas las dependencias
+- ✅ Crea el directorio de logs
+- ✅ Genera las migraciones iniciales de BD
+- ✅ Aplica las migraciones
+- ✅ Te deja todo listo para ejecutar
+
+Después del setup automático, solo ejecuta:
+```bash
+uvicorn app.main:app --reload
+```
+
+### Opción B: Setup Manual
+
 ### 1. Copiar la plantilla
 ```bash
 # Copia toda la carpeta a tu nuevo proyecto
@@ -61,6 +95,18 @@ uvicorn app.main:app --reload
 
 - **Documentación**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
+
+### 🤔 ¿Qué método de setup elegir?
+
+| Situación | Método Recomendado | Razón |
+|-----------|-------------------|-------|
+| **Primer uso** | 🤖 Setup Automático | Configura todo en un solo comando |
+| **Desarrollo nuevo** | 🤖 Setup Automático | Menos propenso a errores |
+| **CI/CD** | 📝 Manual | Mejor control de cada paso |
+| **Debugging setup** | 📝 Manual | Permite ver qué paso falla |
+| **Personalización avanzada** | 📝 Manual | Más flexibilidad |
+
+**💡 Tip**: Si eres nuevo con FastAPI, usa el setup automático. Si necesitas personalizar el proceso, usa el manual.
 
 ## � Parámetros a Personalizar
 
@@ -243,8 +289,47 @@ mi-proyecto/
 - ✅ **Testing** setup completo
 - ✅ **Documentación** automática
 - ✅ **Manejo de errores** centralizado
+- ✅ **Scripts de setup** automático (Windows y Unix)
 
 ## 🆘 Solución de Problemas
+
+### Problemas con Scripts de Setup
+
+#### Script no ejecuta (Linux/macOS)
+```bash
+# Dar permisos de ejecución
+chmod +x setup.sh
+```
+
+#### Error: "Python no encontrado"
+```bash
+# Verificar instalación de Python
+python --version
+# o
+python3 --version
+
+# Si no está instalado, instalar Python 3.8+
+```
+
+#### Error en creación de entorno virtual
+```bash
+# Limpiar directorio y reintentar
+rm -rf venv  # Linux/macOS
+rmdir /s venv  # Windows
+
+# Luego ejecutar setup nuevamente
+```
+
+#### Migraciones fallan
+```bash
+# Limpiar migraciones y recrear
+rm alembic/versions/*.py  # Linux/macOS
+del alembic\versions\*.py  # Windows
+
+# Ejecutar setup nuevamente
+```
+
+### Problemas Generales
 
 ### Error: Import "sqlmodel" could not be resolved
 ```bash
